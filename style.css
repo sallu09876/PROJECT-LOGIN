@@ -1,0 +1,210 @@
+/* General */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Blurred background */
+body::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url("./bg-img.jpg") no-repeat center center fixed;
+  background-size: cover;
+  filter: blur(0.7px);   /* Blur amount */
+  z-index: -1;         /* Keep behind content */
+}
+
+/* Container */
+.container {
+  display: flex;
+  width: 800px;
+  max-width: 100%;
+  background: #fff;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  position: relative;
+  z-index: 1;
+}
+
+/* Left Box */
+.left-box {
+  background: #101638;
+  color: #fff;
+  padding: 40px 30px;
+  width: 40%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.left-box .logo {
+  margin-bottom: 20px;
+}
+
+.logo h2 {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.logo-icon {
+  background: #d135ff;
+  padding: 5px 8px;
+  border-radius: 50%;
+  margin-right: 5px;
+}
+
+.left-box p {
+  margin-bottom: 25px;
+  font-size: 14px;
+}
+
+.social-btn {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  border: none;
+  border-radius: 4px;
+  font-size: 14px;
+  cursor: pointer;
+  color: #fff;
+}
+
+.social-btn.fb { background: #3b5998; }
+.social-btn.tw { background: #1da1f2; }
+.social-btn.google { background: #db4437; }
+
+/* Right Box */
+.right-box {
+  padding: 40px 30px;
+  width: 60%;
+}
+
+.right-box h2 {
+  font-size: 22px;
+  margin-bottom: 10px;
+}
+
+.signup {
+  font-size: 14px;
+  margin-bottom: 25px;
+}
+
+.signup a {
+  color: #2a62f2;
+  text-decoration: none;
+}
+
+form input {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 20px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+.options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+
+/* Checkbox styling */
+.options label {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  cursor: pointer;
+}
+
+.options input[type="checkbox"] {
+  accent-color: #2a62f2;
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+.options a {
+  color: #2a62f2;
+  text-decoration: none;
+}
+
+.login-btn {
+  width: 100%;
+  padding: 12px;
+  background: #2a62f2;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.login-btn:hover {
+  background: #204ecf;
+}
+
+/* ---------------- RESPONSIVE ---------------- */
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .left-box, .right-box {
+    width: 100%;
+    padding: 30px 20px;
+    text-align: center;
+  }
+
+  .left-box .logo h2 {
+    font-size: 18px;
+  }
+
+  .options {
+    flex-direction: column;
+    gap: 10px;
+    align-items: flex-start;
+  }
+
+  .options a {
+    align-self: flex-end;
+  }
+}
+
+@media (max-width: 480px) {
+  .left-box, .right-box {
+    padding: 20px 15px;
+  }
+
+  .social-btn {
+    font-size: 13px;
+    padding: 10px;
+  }
+
+  form input, .login-btn {
+    font-size: 13px;
+    padding: 10px;
+  }
+}
